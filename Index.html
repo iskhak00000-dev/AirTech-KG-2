@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirTech KG - Профессиональная установка и ремонт кондиционеров</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {--primary: #0a4d68; --primary-light: #088395; --accent: #05bfdb; --dark: #001f3f; --light: #f8fbff; --gray: #6b7280; --white: #ffffff;}
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {font-family: 'Montserrat', sans-serif; color: var(--dark); line-height: 1.6; overflow-x: hidden; background: var(--white);}
+        .snowflake {position: fixed; top: -10px; z-index: 9999; user-select: none; cursor: default; animation: snowfall linear infinite; color: rgba(255, 255, 255, 0.8); font-size: 1em; pointer-events: none;}
+        @keyframes snowfall {0% {transform: translateY(0) rotate(0deg); opacity: 1;} 100% {transform: translateY(100vh) rotate(360deg); opacity: 0.3;}}
+        .scroll-reveal {opacity: 0; transform: translateY(50px); transition: all 0.8s ease;}
+        .scroll-reveal.revealed {opacity: 1; transform: translateY(0);}
+        .scroll-reveal-left {opacity: 0; transform: translateX(-50px); transition: all 0.8s ease;}
+        .scroll-reveal-left.revealed {opacity: 1; transform: translateX(0);}
+        .scroll-reveal-right {opacity: 0; transform: translateX(50px); transition: all 0.8s ease;}
+        .scroll-reveal-right.revealed {opacity: 1; transform: translateX(0);}
+        nav {position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); z-index: 1000; box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease;}
+        nav.scrolled {padding: 0.5rem 0; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);}
+        .nav-container {max-width: 1400px; margin: 0 auto; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center;}
+        .logo {font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--primary); text-decoration: none; letter-spacing: -1px; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;}
+        .nav-links {display: flex; gap: 2rem; list-style: none; align-items: center;}
+        .nav-links a {text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; transition: all 0.3s; position: relative;}
+        .nav-links a::after {content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s;}
+        .nav-links a:hover::after {width: 100%;}
+        .nav-links a:hover {color: var(--primary);}
+        .phone-btn {background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--white) !important; padding: 0.8rem 1.8rem; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 15px rgba(8, 131, 149, 0.3); transition: all 0.3s;}
+        .phone-btn::after {display: none;}
+        .phone-btn:hover {transform: translateY(-2px); box-shadow: 0 6px 25px rgba(8, 131, 149, 0.4);}
+        .hero {margin-top: 80px; min-height: 85vh; background: linear-gradient(135deg, #0a4d68 0%, #05bfdb 100%); position: relative; overflow: hidden; display: flex; align-items: center;}
+        .hero::before {content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>'); opacity: 0.4;}
+        .hero-container {max-width: 1400px; margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1;}
+        .hero-content h1 {font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: var(--white); line-height: 1.2; margin-bottom: 1rem; animation: fadeInUp 1s ease;}
+        .hero-content .subtitle {font-size: 1.2rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 2rem; font-weight: 300; animation: fadeInUp 1s ease 0.2s both;}
+        .hero-features {display: flex; gap: 1.5rem; margin-bottom: 2rem; animation: fadeInUp 1s ease 0.4s both; flex-wrap: wrap;}
+        .hero-feature {display: flex; align-items: center; gap: 0.6rem; color: var(--white); background: rgba(255, 255, 255, 0.1); padding: 0.7rem 1rem; border-radius: 50px; backdrop-filter: blur(10px);}
+        .hero-feature svg {width: 20px; height: 20px; flex-shrink: 0;}
+        .cta-buttons {display: flex; gap: 1.5rem; animation: fadeInUp 1s ease 0.6s both; flex-wrap: wrap;}
+        .cta-primary {background: var(--white); color: var(--primary); padding: 1.2rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); transition: all 0.3s; display: inline-block;}
+        .cta-primary:hover {transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);}
+        .cta-secondary {background: transparent; color: var(--white); padding: 1.2rem 2.5rem; border: 2px solid var(--white); border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.3s; display: inline-block;}
+        .cta-secondary:hover {background: var(--white); color: var(--primary);}
+        .hero-image {position: relative; animation: fadeInRight 1s ease 0.3s both;}
+        .hero-image-card {background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border-radius: 30px; padding: 3rem; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);}
+        .stats-grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;}
+        .stat-item {text-align: center; color: var(--white);}
+        .stat-number {font-size: 2.5rem; font-weight: 800; font-family: 'Playfair Display', serif; display: block; margin-bottom: 0.5rem;}
+        .stat-label {font-size: 0.85rem; opacity: 0.9;}
+        .about {padding: 5rem 2rem; background: var(--light);}
+        .about-container {max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;}
+        .about-content h2 {font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--primary); margin-bottom: 1.5rem; line-height: 1.2;}
+        .about-content p {font-size: 0.95rem; color: var(--gray); margin-bottom: 1.5rem; line-height: 1.8;}
+        .features-grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;}
+        .feature-card {background: var(--white); padding: 1.8rem; border-radius: 18px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); transition: all 0.3s; border-left: 4px solid var(--accent);}
+        .feature-card:hover {transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);}
+        .feature-icon {width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;}
+        .feature-icon svg {width: 26px; height: 26px; color: var(--white);}
+        .feature-card h3 {font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.6rem;}
+        .feature-card p {font-size: 0.9rem; color: var(--gray); margin: 0;}
+        .services {padding: 5rem 2rem; background: var(--white);}
+        .section-header {text-align: center; max-width: 800px; margin: 0 auto 3rem;}
+        .section-header h2 {font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--primary); margin-bottom: 0.8rem;}
+        .section-header p {font-size: 1rem; color: var(--gray);}
+        .services-grid {max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem;}
+        .service-card {background: var(--light); border-radius: 18px; padding: 2rem; transition: all 0.3s; position: relative; overflow: hidden;}
+        .service-card::before {content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--primary), var(--accent));}
+        .service-card:hover {transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);}
+        .service-icon {font-size: 2.5rem; margin-bottom: 1rem;}
+        .service-card h3 {font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.8rem;}
+        .service-card p {font-size: 0.9rem; color: var(--gray); margin: 0; line-height: 1.6;}
+        .process {padding: 5rem 2rem; background: var(--light);}
+        .process-grid {max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;}
+        .process-step {position: relative; text-align: center; padding: 2rem; background: var(--white); border-radius: 18px; transition: all 0.3s;}
+        .process-step:hover {transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);}
+        .process-number {width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 800; color: var(--white); margin: 0 auto 1rem; font-family: 'Playfair Display', serif;}
+        .process-step h3 {font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.8rem;}
+        .process-step p {font-size: 0.85rem; color: var(--gray); line-height: 1.6;}
+        .testimonials {padding: 5rem 2rem; background: var(--white);}
+        .testimonials-grid {max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;}
+        .testimonial-card {background: var(--light); padding: 2.5rem; border-radius: 18px; transition: all 0.3s; border-left: 5px solid var(--accent);}
+        .testimonial-card:hover {transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);}
+        .quote-icon {width: 45px; height: 45px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;}
+        .testimonial-text {font-size: 0.95rem; line-height: 1.7; color: var(--dark); margin-bottom: 1.5rem; font-style: italic;}
+        .testimonial-author {display: flex; align-items: center; gap: 0.8rem;}
+        .author-avatar {width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.1rem; font-weight: 700; flex-shrink: 0;}
+        .author-info h4 {font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 0.1rem;}
+        .author-info p {font-size: 0.8rem; color: var(--gray); margin: 0;}
+        .gallery {padding: 5rem 2rem; background: var(--white);}
+        .gallery-grid {max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;}
+        .gallery-item {position: relative; overflow: hidden; border-radius: 18px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); cursor: pointer; transition: all 0.4s; aspect-ratio: 4/3;}
+        .gallery-item:hover {transform: translateY(-10px) scale(1.02); box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);}
+        .gallery-item img {width: 100%; height: 100%; object-fit: cover; transition: all 0.4s;}
+        .gallery-item:hover img {transform: scale(1.1);}
+        .gallery-overlay {position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent); padding: 2rem; transform: translateY(100%); transition: all 0.4s;}
+        .gallery-item:hover .gallery-overlay {transform: translateY(0);}
+        .gallery-overlay h3 {color: var(--white); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem;}
+        .gallery-overlay p {color: rgba(255, 255, 255, 0.85); font-size: 0.9rem; margin: 0;}
+        .lightbox {display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 10000; align-items: center; justify-content: center; padding: 2rem;}
+        .lightbox.active {display: flex;}
+        .lightbox img {max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);}
+        .lightbox-close {position: absolute; top: 2rem; right: 2rem; background: var(--white); border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; transition: all 0.3s;}
+        .lightbox-close:hover {transform: rotate(90deg); background: var(--accent); color: var(--white);}
+        .map-section {padding: 5rem 2rem; background: var(--light);}
+        .map-container {max-width: 1400px; margin: 0 auto; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); height: 500px;}
+        .map-container iframe {width: 100%; height: 100%; border: none;}
+        .pricelist {padding: 5rem 2rem; background: var(--light);}
+        .pricelist-grid {max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;}
+        .pricelist-card {background: var(--white); border-radius: 18px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); transition: all 0.3s; display: flex; flex-direction: column;}
+        .pricelist-card:hover {transform: translateY(-8px); box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);}
+        .pricelist-header {padding: 1.5rem; color: var(--white); display: flex; justify-content: space-between; align-items: flex-start;}
+        .pricelist-header.ballu {background: linear-gradient(135deg, #1a6b32, #4caf50);}
+        .pricelist-header.bauf {background: linear-gradient(135deg, #b71c1c, #e53935);}
+        .pricelist-header.euro {background: linear-gradient(135deg, var(--primary), var(--accent));}
+        .pricelist-header.vrf {background: linear-gradient(135deg, #4a1a6b, #aa00ff);}
+        .pricelist-header h3 {font-size: 1.15rem; font-weight: 700; margin: 0;}
+        .pricelist-header .date {font-size: 0.75rem; opacity: 0.85;}
+        .pricelist-desc {padding: 1.5rem; font-size: 0.9rem; color: var(--gray); line-height: 1.6; flex: 1;}
+        .pricelist-btn {display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 0 1.5rem 1.5rem; padding: 0.9rem 1.5rem; color: var(--white); text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem; transition: all 0.3s;}
+        .ballu-btn {background: linear-gradient(135deg, #1a6b32, #4caf50);}
+        .bauf-btn {background: linear-gradient(135deg, #b71c1c, #e53935);}
+        .euro-btn {background: linear-gradient(135deg, var(--primary), var(--accent));}
+        .vrf-btn {background: linear-gradient(135deg, #4a1a6b, #aa00ff);}
+        .pricelist-btn:hover {transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);}
+        .contact {padding: 5rem 2rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); position: relative; overflow: hidden;}
+        .contact::before {content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid2" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid2)"/></svg>'); opacity: 0.4;}
+        .contact-container {max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;}
+        .contact-container h2 {font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--white); text-align: center; margin-bottom: 3rem;}
+        .contact-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem;}
+        .contact-card {background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 2.5rem; border-radius: 18px; text-align: center; transition: all 0.3s;}
+        .contact-card:hover {background: rgba(255, 255, 255, 0.15); transform: translateY(-5px);}
+        .contact-icon {width: 70px; height: 70px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;}
+        .contact-icon svg {width: 35px; height: 35px; color: var(--primary);}
+        .contact-card h3 {font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 1rem;}
+        .contact-card a {color: rgba(255, 255, 255, 0.9); text-decoration: none; font-size: 1rem; transition: all 0.3s; display: block; margin-bottom: 0.5rem;}
+        .contact-card a:hover {color: var(--white);}
+        .contact-card p {color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; margin: 0;}
+        footer {background: var(--dark); padding: 2.5rem; text-align: center; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;}
+        .whatsapp-float {position: fixed; bottom: 30px; right: 30px; z-index: 9999;}
+        .whatsapp-btn {width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); transition: all 0.3s; text-decoration: none; animation: pulse 2s infinite;}
+        .whatsapp-btn:hover {transform: scale(1.1); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);}
+        .whatsapp-btn svg {width: 34px; height: 34px; color: white;}
+        @keyframes pulse {0% {box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);} 50% {box-shadow: 0 4px 30px rgba(37, 211, 102, 0.7);} 100% {box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);}}
+        @keyframes fadeInUp {from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);}}
+        @keyframes fadeInRight {from {opacity: 0; transform: translateX(30px);} to {opacity: 1; transform: translateX(0);}}
+        @media (max-width: 1024px) {.hero-container, .about-container {grid-template-columns: 1fr; gap: 2.5rem;}}
+        @media (max-width: 768px) {.nav-links {display: none;} .hero-content h1 {font-size: 2.2rem;} .section-header h2, .about-content h2, .contact-container h2 {font-size: 2rem;} .hero-features {flex-direction: column; gap: 1rem;} .cta-buttons {flex-direction: column;} .whatsapp-float {bottom: 20px; right: 20px;} .whatsapp-btn {width: 55px; height: 55px;} .whatsapp-btn svg {width: 30px; height: 30px;}}
+    </style>
+</head>
+<body>
+    <div id="snowflakes"></div>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">AirTech KG</a>
+            <ul class="nav-links">
+                <li><a href="#about">О компании</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#process">Процесс</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#testimonials">Отзывы</a></li>
+                <li><a href="#pricelist">Прайс-листы</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+                <li><a href="tel:+996557477733" class="phone-btn">+996 557 47 77 33</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Профессиональная установка и ремонт кондиционеров</h1>
+                <p class="subtitle">Качественное обслуживание всех марок в Бишкеке</p>
+                <div class="hero-features">
+                    <div class="hero-feature"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Гарантия качества</span></div>
+                    <div class="hero-feature"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><span>Быстрый выезд 24/7</span></div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="tel:+996557477733" class="cta-primary">Позвонить</a>
+                    <a href="#contacts" class="cta-secondary">Контакты</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-card">
+                    <div class="stats-grid">
+                        <div class="stat-item"><span class="stat-number">500+</span><span class="stat-label">Установок</span></div>
+                        <div class="stat-item"><span class="stat-number">100%</span><span class="stat-label">Доволен</span></div>
+                        <div class="stat-item"><span class="stat-number">24/7</span><span class="stat-label">Поддержка</span></div>
+                        <div class="stat-item"><span class="stat-number">5+</span><span class="stat-label">Лет опыта</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-content scroll-reveal-left">
+                <h2>О компании</h2>
+                <p>AirTech KG — специалист по профессиональной установке, ремонту и техническому обслуживанию кондиционеров любых марок и моделей. Мы работаем с высочайшим качеством и доступными ценами.</p>
+                <p>Наша опытная команда готова выполнить работы любой сложности быстро и качественно, с гарантией на все услуги.</p>
+            </div>
+            <div class="features-grid scroll-reveal-right">
+                <div class="feature-card"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div><h3>Гарантия</h3><p>На все работы 12-24 месяца</p></div>
+                <div class="feature-card"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div><h3>Опыт</h3><p>Многолетний стаж работы</p></div>
+                <div class="feature-card"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div><h3>Клиенты</h3><p>Сотни положительных отзывов</p></div>
+                <div class="feature-card"><div class="feature-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div><h3>Скорость</h3><p>Работаем в кратчайшие сроки</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="services">
+        <div class="section-header"><h2>Наши услуги</h2><p>Полный спектр профессионального обслуживания</p></div>
+        <div class="services-grid">
+            <div class="service-card scroll-reveal"><div class="service-icon">🔧</div><h3>Установка</h3><p>Монтаж сплит-систем, кассетных, напольно-потолочных и канальных кондиционеров</p></div>
+            <div class="service-card scroll-reveal"><div class="service-icon">🔨</div><h3>Ремонт</h3><p>Диагностика и профессиональный ремонт неисправностей любой сложности</p></div>
+            <div class="service-card scroll-reveal"><div class="service-icon">🌬️</div><h3>Обслуживание</h3><p>Техническое ТО, чистка фильтров и заправка фреона</p></div>
+            <div class="service-card scroll-reveal"><div class="service-icon">💨</div><h3>Чистка</h3><p>Профессиональная чистка и дезинсекция внутренних и внешних блоков</p></div>
+            <div class="service-card scroll-reveal"><div class="service-icon">❄️</div><h3>Заправка</h3><p>Качественная заправка всеми видами фреона с проверкой герметичности</p></div>
+            <div class="service-card scroll-reveal"><div class="service-icon">📋</div><h3>Консультация</h3><p>Бесплатная консультация по выбору и эксплуатации оборудования</p></div>
+        </div>
+    </section>
+    <section id="process" class="process">
+        <div class="section-header"><h2>Как мы работаем</h2><p>Простой и прозрачный процесс</p></div>
+        <div class="process-grid">
+            <div class="process-step scroll-reveal"><div class="process-number">1</div><h3>Заявка</h3><p>Позвоните или напишите. Проведём диагностику и уточним детали</p></div>
+            <div class="process-step scroll-reveal"><div class="process-number">2</div><h3>Консультация</h3><p>Дадим подробную консультацию о необходимых работах и стоимости</p></div>
+            <div class="process-step scroll-reveal"><div class="process-number">3</div><h3>Выезд</h3><p>Приезжаем в удобное время и выполняем качественную работу</p></div>
+            <div class="process-step scroll-reveal"><div class="process-number">4</div><h3>Гарантия</h3><p>После работы получаете гарантию и бесплатную техническую поддержку</p></div>
+        </div>
+    </section>
+    <section id="testimonials" class="testimonials">
+        <div class="section-header"><h2>Отзывы клиентов</h2><p>Что говорят наши заказчики</p></div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card scroll-reveal-left"><div class="quote-icon"><svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" fill="white"/></svg></div><p class="testimonial-text">Очень быстро установили кондиционер. Качественно, вежливо, по хорошей цене. Спасибо за большой опыт и профессионализм!</p><div class="testimonial-author"><div class="author-avatar">АЖ</div><div class="author-info"><h4>Айбек Жуманазаров</h4><p>Установка</p></div></div></div>
+            <div class="testimonial-card scroll-reveal-right"><div class="quote-icon"><svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" fill="white"/></svg></div><p class="testimonial-text">Обращалась за ремонтом. Быстро нашли проблему, отремонтировали качественно. Рекомендую всем друзьям!</p><div class="testimonial-author"><div class="author-avatar">ГИ</div><div class="author-info"><h4>Гульзат Исаева</h4><p>Ремонт</p></div></div></div>
+        </div>
+    </section>
+    <section id="gallery" class="gallery">
+        <div class="section-header"><h2>Наши работы</h2><p>Примеры успешно выполненных проектов</p></div>
+        <div class="gallery-grid">
+            <!-- ИСПРАВЛЕНО: убрано двойное luxcond/luxcond/ → теперь luxcond/ -->
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(this)"><img src="0001.jpg" alt="Установка кондиционера в квартире"><div class="gallery-overlay"><h3>Установка в квартире</h3><p>Жилой комплекс, Бишкек</p></div></div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(this)"><img src="0002.webp" alt="Ремонт кондиционера"><div class="gallery-overlay"><h3>Техническое обслуживание</h3><p>Офисный центр</p></div></div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(this)"><img src="0003.jpg" alt="Монтаж внешнего блока"><div class="gallery-overlay"><h3>Монтаж внешнего блока</h3><p>Частный дом</p></div></div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(this)"><img src="0004.jpg" alt="Установка сплит-системы"><div class="gallery-overlay"><h3>Сплит-система</h3><p>Коммерческое помещение</p></div></div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(this)"><img src="0005.jpg" alt="Чистка кондиционера"><div class="gallery-overlay"><h3>Профессиональная чистка</h3><p>Плановое обслуживание</p></div></div>
+            <div class="gallery-item scroll-reveal" onclick="openLightbox(this)"><img src="image0006.jpg" alt="Мульти-сплит система"><div class="gallery-overlay"><h3>Мульти-сплит система</h3><p>Многокомнатная квартира</p></div></div>
+        </div>
+    </section>
+    <section id="map" class="map-section">
+        <div class="section-header"><h2>Как нас найти</h2><p>г. Бишкек, Проспект Победы 124</p></div>
+        <div class="map-container scroll-reveal">
+            <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.openstreetmap.org/export/embed.html?bbox=74.6728%2C42.8808%2C74.6828%2C42.8908&layer=mapnik&marker=42.8858%2C74.6778" style="border: none;"></iframe>
+        </div>
+    </section>
+    <section id="pricelist" class="pricelist">
+        <div class="section-header"><h2>Прайс-листы на оборудование</h2><p>Актуальные розничные цены февраль 2026</p></div>
+        <div class="pricelist-grid">
+            <div class="pricelist-card">
+                <div class="pricelist-header ballu"><h3>Ballu</h3><span class="date">17.02.26</span></div>
+                <p class="pricelist-desc">Platinum ERP, Olympio Edge, Eco Edge, Eco Smart DC, SHUFT, UNIVERSAL III</p>
+                <!-- ИСПРАВЛЕНО: убрано luxcond/ из пути — PDF лежит рядом с HTML -->
+                <a href="Общий прайс Ballu Розница от 17.02.2026.pdf" download class="pricelist-btn ballu-btn">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Скачать
+                </a>
+            </div>
+            <div class="pricelist-card">
+                <div class="pricelist-header bauf"><h3>BAUF</h3><span class="date">16.02.26</span></div>
+                <p class="pricelist-desc">Серия ALPENLUFT A++ DC Inverter, Smart Wi-Fi, 4D Air Flow, R32</p>
+                <a href="Розничный Прайс_BAUF кондиционеры от 16.02.2026.pdf" download class="pricelist-btn bauf-btn">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Скачать
+                </a>
+            </div>
+            <div class="pricelist-card">
+                <div class="pricelist-header euro"><h3>Euroklimat Полупром</h3><span class="date">15.02.26</span></div>
+                <p class="pricelist-desc">Полупромышленные системы кассетные, напольные, канальные 5–17 кВт</p>
+                <a href="Прайс Розница Полупром Euroklimat  от 15.02.2026.pdf" download class="pricelist-btn euro-btn">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Скачать
+                </a>
+            </div>
+            <div class="pricelist-card">
+                <div class="pricelist-header vrf"><h3>Euroklimat VRF</h3><span class="date">15.02.26</span></div>
+                <p class="pricelist-desc">VRF мульти-зональные системы 8–33,5 кВт для любых помещений</p>
+                <a href="Прайс Розница VRF система Euroklimat  от 15.02.2026.pdf" download class="pricelist-btn vrf-btn">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    Скачать
+                </a>
+            </div>
+        </div>
+    </section>
+    <section id="contacts" class="contact">
+        <div class="contact-container">
+            <h2>Контакты</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
+                    <h3>Телефон</h3>
+                    <a href="tel:+996557477733">+996 557 47 77 33</a>
+                    <a href="tel:+996708932747">+996 708 93 27 47</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg></div>
+                    <h3>Адрес</h3>
+                    <p>г. Бишкек, Проспект Победы 124</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <h3>Время</h3>
+                    <p>09:00 - 21:00 ежедневно<br>Выезд 24/7 по срочным вызовам</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="whatsapp-float">
+        <a href="https://wa.me/996557477733?text=Здравствуйте!%20Хочу%20заказать%20услугу" class="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+    </div>
+    <footer><p>&copy; 2026 AirTech KG. Все права защищены. Установка и ремонт кондиционеров в Бишкеке.</p></footer>
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+    <script>
+        function createSnowflakes(){const c=document.getElementById('snowflakes'),n=40;for(let i=0;i<n;i++){const s=document.createElement('div');s.className='snowflake';s.innerHTML='❄';s.style.left=Math.random()*100+'%';s.style.animationDuration=(Math.random()*3+7)+'s';s.style.animationDelay=Math.random()*5+'s';s.style.fontSize=(Math.random()*0.5+0.7)+'em';s.style.opacity=Math.random()*0.6+0.4;c.appendChild(s);}}
+        function revealOnScroll(){const r=document.querySelectorAll('.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right');r.forEach(e=>{const t=e.getBoundingClientRect().top,v=150;if(t<window.innerHeight-v){e.classList.add('revealed');}})}
+        function openLightbox(e){event.stopPropagation();const i=e.querySelector('img'),l=document.getElementById('lightbox'),li=document.getElementById('lightbox-img');li.src=i.src;l.classList.add('active');document.body.style.overflow='hidden';}
+        function closeLightbox(){const l=document.getElementById('lightbox');l.classList.remove('active');document.body.style.overflow='auto';}
+        window.addEventListener('scroll',function(){const n=document.getElementById('navbar');if(window.scrollY>50){n.classList.add('scrolled');}else{n.classList.remove('scrolled');}revealOnScroll();});
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+        window.addEventListener('load',function(){createSnowflakes();revealOnScroll();});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLightbox();}});
+    </script>
+</body>
+</html>
